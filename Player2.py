@@ -33,9 +33,17 @@ def getMove(board):
     Returns:
     integer: The index of the next move between 1 and 9.
     """
-    
-    # Example of checking for a win in the top row.
-    if ( getValue( board, 1 ) == "O" and getValue( board, 2 ) == "O" and getValue( board, 3 ) == " " ):
-        return 3
-
-    return random.randint(1, 9) # This is a placeholder. Replace this line with your code.
+    print("Please enter a number from 1-9 to place an O.")
+    while True:
+        try:
+            move_in = int(input())
+        except:
+            print("Please enter a valid integer")
+            continue
+        if move_in < 1 or move_in > 9:
+            print("Please enter a number from 1-9")
+            continue
+        elif getValue(board, move_in) != " ":
+            print("Please enter an unoccupied tile")
+            continue
+        return move_in
